@@ -3,30 +3,33 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class LogStok extends Model
 {
-    protected $table      = 'log_stok';
-    protected $primaryKey = 'log_id';
-    public $timestamps    = false;
+    use HasFactory;
+
+    protected $table = 'log_stok';
+
+    // Primary key sesuai database
+    protected $primaryKey = 'id';
+
+    // Gunakan created_at & updated_at
+    public $timestamps = true;
 
     protected $fillable = [
         'barang_id',
-        'user_id',
-        'tipe_transaksi',
         'jumlah',
-        'stok_sebelum',
-        'stok_sesudah',
-        'tanggal',
+        'tipe',
+        'keterangan',
     ];
 
+    /**
+     * Relasi ke tabel barang
+     */
     public function barang()
+  
     {
         return $this->belongsTo(Barang::class, 'barang_id', 'barang_id');
-    }
-
-    public function user()
-    {
-        return $this->belongsTo(User::class, 'user_id', 'id');
     }
 }

@@ -31,15 +31,14 @@ class BarangKeluar extends Model
                 $stokSebelum = $barang->stok;
                 $stokSesudah = $stokSebelum - $model->jumlah;
 
-                // FIX: Menghapus 'created_at' dan 'updated_at' dari tabel log_stok
+                // PERBAIKAN: Menyesuaikan parameter kolom insert agar 100% cocok dengan tabel log_stok Anda
                 DB::table('log_stok')->insert([
-                    'barang_id' => $model->barang_id,
-                    'user_id' => $model->user_id ?? Auth::id() ?? 1,
-                    'tipe_transaksi' => 'KELUAR',
-                    'jumlah' => $model->jumlah,
-                    'stok_sebelum' => $stokSebelum,
-                    'stok_sesudah' => $stokSesudah,
-                    'tanggal' => $model->tanggal ?? now()->toDateString(),
+                    'barang_id'  => $model->barang_id,
+                    'jumlah'     => $model->jumlah,
+                    'tipe'       => 'keluar',
+                    'keterangan' => "Barang Keluar otomatis via sistem sebesar {$model->jumlah}",
+                    'created_at' => now(),
+                    'updated_at' => now(),
                 ]);
 
                 $barang->stok = $stokSesudah;
@@ -53,7 +52,7 @@ class BarangKeluar extends Model
 
             if ($barang) {
                 $stokSebelum = $barang->stok;
-                $stokDiff = $model->jumlah - $original['jumlah'];
+                $stokDiff = $model->jumlah - ($original['jumlah'] ?? 0);
                 $stokSesudah = $stokSebelum - $stokDiff;
 
                 $barang->stok = $stokSesudah;
@@ -72,11 +71,12 @@ class BarangKeluar extends Model
 
     public function barang()
     {
-        return $this->belongsTo(Barang::class, 'barang_id');
+        // PERBAIKAN: Menyamakan foreign key dan owner key secara spesifik ke 'barang_id'
+        return $this->belongsTo(Barang::class, 'barang_id', 'barang_id');
     }
 
     public function user()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
 }

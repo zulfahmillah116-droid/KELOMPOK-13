@@ -1,0 +1,31 @@
+.fi-section {
+    border-radius: 20px;
+}
+
+.fi-card {
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    transition: .3s;
+}
+
+.fi-card:hover {
+    transform: translateY(-4px);
+}
+
+.fi-wi-stats-overview-stat {
+    border-radius: 20px !important;
+    overflow: hidden;
+}
+
+.fi-body {
+    background: #f8fafc;
+}
+
+.fi-sidebar {
+    background: #111827;
+}
+
+.fi-topbar {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}

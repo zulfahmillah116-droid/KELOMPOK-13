@@ -16,9 +16,10 @@ class BarangMasuksTable
                 // 1. FOTO BARANG MINI BULAT PREMIUM
                 ImageColumn::make('barang.foto_barang')
                     ->label('Visual')
+                    ->disk('public')
                     ->circular()
                     ->size(40)
-                    ->defaultImageUrl(url('https://placehold.co📥')), // Warna hijau untuk barang masuk
+                    ->defaultImageUrl(url('https://placehold.co/40x40?text=N/A')),
 
                 // 2. NAMA BARANG UTAMA + DETAIL KODE BARANG DI BAWAHNYA (UX BERLAPIS)
                 TextColumn::make('barang.nama_barang')

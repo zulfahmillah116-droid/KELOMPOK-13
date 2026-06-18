@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Providers\Filament;
-
 use App\Http\Middleware\EnsureFilamentAdmin;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -21,7 +19,6 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Support\Facades\Blade;
-
 class AdminPanelProvider extends PanelProvider
 {
     public function panel(Panel $panel): Panel
@@ -30,9 +27,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-
             ->login()
-
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
                 fn () => Blade::render('
@@ -43,11 +38,9 @@ class AdminPanelProvider extends PanelProvider
                     </div>
                 ')
             )
-
-            ->brandName('SembakoStock')
+            ->brandName('Stok Barang')
             ->brandLogo(asset('images/logo.jpg'))
-            ->brandLogoHeight('5rem')
-
+            ->brandLogoHeight('2rem')
             ->colors([
                 'primary' => Color::Amber,
                 'success' => Color::Emerald,
@@ -55,31 +48,25 @@ class AdminPanelProvider extends PanelProvider
                 'danger'  => Color::Red,
                 'gray'    => Color::Slate,
             ])
-
             ->discoverResources(
                 in: app_path('Filament/Resources'),
                 for: 'App\\Filament\\Resources'
             )
-
             ->discoverPages(
                 in: app_path('Filament/Pages'),
                 for: 'App\\Filament\\Pages'
             )
-
             ->pages([
                 Dashboard::class,
             ])
-
             ->discoverWidgets(
                 in: app_path('Filament/Widgets'),
                 for: 'App\\Filament\\Widgets'
             )
-
             ->widgets([
                 AccountWidget::class,
                 FilamentInfoWidget::class,
             ])
-
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -91,7 +78,6 @@ class AdminPanelProvider extends PanelProvider
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
             ])
-
             ->authMiddleware([
                 Authenticate::class,
                 EnsureFilamentAdmin::class,

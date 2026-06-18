@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Barangs\Schemas;
 
 use App\Models\Supplier;
+use App\Models\Kategori;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -28,6 +29,18 @@ class BarangForm
                     ->options(Supplier::pluck('nama_supplier', 'supplier_id'))
                     ->required()
                     ->searchable(),
+
+                // =====================
+                // TAMBAHAN BARU: KATEGORI
+                // =====================
+                Select::make('kategori')
+                    ->label('Kategori')
+                    ->relationship('kategori', 'nama_kategori')
+                    ->multiple()
+                    ->searchable()
+                    ->preload()
+                    ->options(Kategori::pluck('nama_kategori', 'kategori_id')),
+                // =====================
 
                 FileUpload::make('foto_barang')
                     ->label('Foto Barang')

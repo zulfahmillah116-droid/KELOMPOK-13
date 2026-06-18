@@ -3,7 +3,8 @@
 namespace App\Filament\Resources\BarangKeluars\Schemas;
 
 use App\Models\Barang;
-use Filament\Forms\Components\DateTimePicker; // FIX: Menggunakan komponen pemilih waktu jam & menit
+use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
@@ -40,19 +41,16 @@ class BarangKeluarForm
                     ->disabled()
                     ->dehydrated(false),
 
-                TextInput::make('user_id')
-                    ->label('User ID')
-                    ->required()
-                    ->numeric()
-                    ->default(auth()->id()),
+                Hidden::make('user_id')
+                    ->default(fn () => auth()->id())
+                    ->dehydrated(true),
 
-                // FIX: Diubah menjadi DateTimePicker untuk menyertakan jam menit otomatis sesuai waktu lokal laptop
                 DateTimePicker::make('tanggal')
                     ->label('Tanggal & Waktu Keluar')
-                    ->native(false) // Memunculkan jendela kalender melayang yang elegan [2]
-                    ->displayFormat('d M Y, H:i') // Mengunci format waktu rapi
+                    ->native(false)
+                    ->displayFormat('d M Y, H:i')
                     ->required()
-                    ->default(now()), // KUNCI UTAMA: Mengisi otomatis hari ini lengkap dengan jam menit saat ini [3]
+                    ->default(now()),
 
                 TextInput::make('jumlah')
                     ->label('Jumlah Keluar')
